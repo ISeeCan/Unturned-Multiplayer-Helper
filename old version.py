@@ -1,3 +1,8 @@
+# Do NOT run this!
+# This is a legacy version of the script, kept for reference.
+
+# 你不应该运行这个过期脚本，你应该跑最新的版本
+
 import json
 import os
 import re

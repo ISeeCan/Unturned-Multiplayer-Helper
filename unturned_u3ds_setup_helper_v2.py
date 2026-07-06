@@ -127,7 +127,7 @@ def ask_yes_no(prompt_cn: str, prompt_en: str, default: bool = False) -> bool:
     default_text = "Y/n" if default else "y/N"
 
     while True:
-        value = input(f"{prompt_cn} / {prompt_en} [{default_text}]: ").strip().lower()
+        value = input(f"{prompt_cn} \n {prompt_en} [{default_text}]: ").strip().lower()
 
         if not value:
             return default
@@ -314,7 +314,7 @@ def find_u3ds_dir() -> Path:
             return p
 
     print()
-    print("没有自动找到 U3DS。 / Could not auto-detect U3DS.")
+    print("没有自动找到 U3DS。\nCould not auto-detect U3DS.")
     print("请手动输入 U3DS 文件夹路径，例如：")
     print(r"Please enter U3DS folder path, for example:")
     print(r"C:\Program Files (x86)\Steam\steamapps\common\U3DS")
@@ -382,11 +382,11 @@ def run_first_time_setup(start_bat: Path) -> None:
     try:
         os.startfile(str(start_bat))
     except OSError as e:
-        print(f"启动失败 / Failed to start: {e}")
-        print(f"你可以手动双击这个文件 / You can double-click this file manually:")
+        print(f"启动失败 \nFailed to start: {e}")
+        print(f"你可以手动双击这个文件 \n You can double-click this file manually:")
         print(start_bat)
 
-    input("完成第一次启动并关闭服务器后，按 Enter 继续 / Press Enter after first launch and shutdown...")
+    input("完成第一次启动并关闭服务器后，按 Enter 继续 \n Press Enter after first launch and shutdown...")
 
 
 def parse_commands_dat(path: Path) -> ExistingCommands:
@@ -458,19 +458,19 @@ def read_workshop_config(path: Path) -> list[int]:
 
 def print_existing_summary(commands: ExistingCommands, workshop_ids: list[int]) -> None:
     print()
-    print("检测到的已有配置 / Existing configuration detected:")
+    print("检测到的已有配置  Existing configuration detected:")
     print("-" * 72)
-    print(f"服务器显示名 / In-game server name: {commands.values.get('name', '(未设置 / not set)')}")
-    print(f"地图名 / Map name: {commands.values.get('map', '(未设置 / not set)')}")
-    print(f"最大玩家数 / Max players: {commands.values.get('maxplayers', '(未设置 / not set)')}")
-    print(f"服务器密码 / Password: {commands.values.get('password', '(无 / none)')}")
-    print(f"视角 / Perspective: {commands.values.get('perspective', '(未设置 / not set)')}")
-    print(f"玩法 / Game mode: {'PvE' if 'pve' in commands.flags else 'PvP'}")
+    print(f"服务器显示名 - In-game server name: {commands.values.get('name', '(未设置 / not set)')}")
+    print(f"地图名 - Map name: {commands.values.get('map', '(未设置 / not set)')}")
+    print(f"最大玩家数 - Max players: {commands.values.get('maxplayers', '(未设置 / not set)')}")
+    print(f"服务器密码 - Password: {commands.values.get('password', '(无 / none)')}")
+    print(f"视角 - Perspective: {commands.values.get('perspective', '(未设置 / not set)')}")
+    print(f"玩法 - Game mode: {'PvE' if 'pve' in commands.flags else 'PvP'}")
     print(f"Cheats: {'启用 Enabled' if 'cheats' in commands.flags else '关闭 Disabled'}")
     print(f"服主 SteamID64 / Owner: {commands.values.get('owner', '(未设置 / not set)')}")
     print(f"Workshop IDs: {', '.join(str(x) for x in workshop_ids) if workshop_ids else '(无 / none)'}")
     if commands.other_lines:
-        print(f"其他未识别/自定义命令 / Other custom lines preserved: {len(commands.other_lines)}")
+        print(f"其他未识别/自定义命令 - Other custom lines preserved: {len(commands.other_lines)}")
     print("-" * 72)
 
 
@@ -560,10 +560,10 @@ def choose_perspective(default: str = "Both") -> str:
 def choose_game_mode(default_pve: bool = False) -> str:
     print()
     print("玩法模式 Game mode：")
-    print("1. PvP：玩家之间可以互相伤害，默认生存服常用。")
-    print("   PvP: players can damage each other. Common default survival mode.")
-    print("2. PvE：玩家之间不能互相伤害，更适合朋友养老/合作探索。")
-    print("   PvE: players cannot damage each other. Better for co-op/private casual play.")
+    print("1. PvP：玩家之间可以互相伤害")
+    print("   PvP: players can damage each other.")
+    print("2. PvE：玩家之间不能互相伤害")
+    print("   PvE: players cannot damage each other.")
 
     default_choice = "2" if default_pve else "1"
     choice = ask("请选择 PvP 还是 PvE", "Choose PvP or PvE", default_choice)
@@ -616,19 +616,14 @@ def list_existing_server_ids(u3ds_dir: Path) -> list[str]:
 
 
 def ask_server_id(u3ds_dir: Path) -> str:
-    print_section("选择服务器文件夹名", "Choose server folder ID")
-    print("这里问的不是游戏里显示的服务器名字。")
-    print("This is NOT the in-game server display name.")
+    print_section("选择服务器id名称", "Choose server folder ID")
     print()
-    print("服务器文件夹名 / Server folder ID：")
+    print("服务器id名 / Server folder ID：")
     print("  用途：决定配置和存档放在哪个文件夹，例如 U3DS\\Servers\\WithLHR")
     print("  Purpose: decides where config/save files are stored, e.g. U3DS\\Servers\\WithLHR")
     print("  建议：只用英文、数字、下划线、短横线，不要中文和空格。")
     print("  Recommendation: use letters, numbers, underscore, or hyphen. Avoid spaces/Chinese.")
     print()
-    print("游戏内服务器名称 / In-game server name：")
-    print("  稍后会再问。它是玩家看到的名字，可以有空格和中文。")
-    print("  Asked later. It is what players see, and can contain spaces/Chinese.")
 
     existing_ids = list_existing_server_ids(u3ds_dir)
     if existing_ids:
